@@ -56,9 +56,9 @@ Every status below reflects observations on my personal laptop only (sample size
 
 On my own laptop, the installation was usable for much of my everyday work despite the remaining hardware limitations. It was not just a successful installer boot: I used the macOS desktop, web browser, Terminal, Spotlight, VS Code and development tooling.
 
-The screenshots and approximately 53-second screen recording captured on December 3, 2026 show a live desktop session, Google Chrome, Terminal/Fastfetch, Spotlight searching for Visual Studio Code, and VS Code with a project open. The screenshots report more than seven hours of uptime, macOS Tahoe 26.7.3 (25G342), 16 GB RAM and a 144 Hz built-in display. About This Mac reports the AMD Radeon RX Renoir graphics with 512 MB; Fastfetch detects both GPUs, which is not proof of RTX 3060 acceleration.
+The screenshots captured on December 3, 2026 show a live desktop session, Terminal/Fastfetch, About This Mac, and Spotlight searching for Visual Studio Code. The screenshots report more than seven hours of uptime, macOS Tahoe 26.7.3 (25G342), 16 GB RAM and a 144 Hz built-in display. About This Mac reports the AMD Radeon RX Renoir graphics with 512 MB; Fastfetch detects both GPUs, which is not proof of RTX 3060 acceleration.
 
-This is qualitative evidence from my one machine, not a controlled benchmark. Uptime is not battery runtime; the session was connected to AC power. The recording does not establish build performance, emulator or VM reliability, battery endurance, or temperature measurements.
+This is qualitative evidence from my one machine, not a controlled benchmark. Uptime is not battery runtime; the session was connected to AC power. The screenshots do not establish build performance, emulator or VM reliability, battery endurance, or temperature measurements.
 
 The reason for moving on was not that macOS was unusable. Most routine desktop and development activities worked in my experience, but ongoing fan noise, Bluetooth, brightness controls, and other hardware integration limitations made it less suitable for my preferred low-maintenance daily-driver experience.
 
@@ -214,11 +214,11 @@ Despite the unresolved hardware issues, macOS was largely usable for my ordinary
 
 The December 3, 2026 screenshots show macOS Tahoe 26.7.3 (build 25G342), Ryzen 7 5800HS, 16 GB DDR4-3200, a 1920×1080 144 Hz built-in display, and the macOS desktop with Spotlight finding Visual Studio Code. About This Mac identifies AMD Radeon RX Renoir graphics with 512 MB; fastfetch also enumerates the RTX 3060, but enumeration is not proof of accelerated rendering on that GPU. The screenshots show over seven hours of uptime, not seven hours of battery life. Bluetooth, fan behavior and other limitations remain as documented above.
 
-**Scope:** tested on exactly one physical PC — my own. No reproducibility, compatibility, stability or battery-life guarantees are made for any other machine. Screenshots and recordings are demonstrations of this particular installation, not evidence of universal compatibility.
+**Scope:** tested on exactly one physical PC — my own. No reproducibility, compatibility, stability or battery-life guarantees are made for any other machine. Screenshots are demonstrations of this particular installation, not evidence of universal compatibility.
 
-### Screenshots and recorded demonstration
+### Screenshots
 
-These are real screenshots and a cropped excerpt from my own December 3, 2026 installation. Personal account details, machine identifiers, local network information, browser history and private workspace content have been removed or excluded from the public media. The clip is an edited demonstration, not a continuous performance or stability test.
+These are real screenshots from my own December 3, 2026 installation. Personal account details, machine identifiers and local network information have been redacted. They illustrate everyday usability, not a continuous performance or stability test.
 
 **System overview — macOS Tahoe running on the G14**
 
@@ -228,6 +228,5 @@ These are real screenshots and a cropped excerpt from my own December 3, 2026 in
 
 ![Spotlight showing Visual Studio Code on macOS](media/g14-spotlight-vscode.webp)
 
-**Screen recording:** [Watch the redacted daily-use demonstration (MP4)](media/g14-daily-use-redacted.mp4?raw=true). It includes excerpts of the desktop, Chrome, Terminal and Visual Studio Code. The original recording remains private.
 
 All media originates from the same single physical laptop. No other device or installation has been tested.
