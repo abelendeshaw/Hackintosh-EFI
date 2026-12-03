@@ -1,5 +1,7 @@
 # Hackintosh EFI — ASUS ROG Zephyrus G14 (2021)
 
+> **Testing scope: one physical laptop only.** Everything described here was tested exclusively on my personal ASUS ROG Zephyrus G14 (2021, GA401QM). No other laptop, even another GA401QM, has been tested. This is a personal proof of concept, not a universal EFI or compatibility guarantee.
+>
 > **Project status:** Experimental, partially functional macOS Tahoe installation. The final EFI has been recovered and inspected; public documentation is available. Binary distribution remains pending licensing and provenance review. This is a record of a real installation, not a claim of full compatibility.
 
 ## Overview
@@ -15,16 +17,19 @@ The RTX 3060 has **no native macOS driver support**. The observed graphics fix u
 | Laptop | ASUS ROG Zephyrus G14, 2021 (GA401QM) |
 | Processor | AMD Ryzen 7 5800HS (CPU name recorded in final config.plist) |
 | Integrated GPU | AMD Radeon Vega, PCI device ID 0x1638 |
-| Dedicated GPU | NVIDIA GeForce RTX 3060, disabled for macOS use |
+| Dedicated GPU | NVIDIA GeForce RTX 3060 Laptop GPU; detected in Fastfetch, acceleration unverified |
+| Memory | 16 GB 3200 MHz DDR4 |
+| Display | Built-in 1920 × 1080, 144 Hz (reported by Fastfetch) |
+| Storage | 512 GB SSD |
 | Wireless | MediaTek MT7921 |
 | Bluetooth | MediaTek combo adapter; macOS reported BCM_4350C2 / Off / NULL during troubleshooting |
-| OS | macOS Tahoe (26); exact build pending verification |
+| OS | macOS Tahoe 26.7.3 (25G342), as reported by Fastfetch and About This Mac |
 | Bootloader | OpenCore; exact release pending verification |
 | SMBIOS | MacBookPro16,2 (as configured during testing) |
 
 ## Compatibility matrix
 
-Status reflects observed behavior on the original machine, not independent validation on every GA401 variant.
+Every status below reflects observations on my personal laptop only (sample size: one). No independent or cross-device testing has been performed.
 
 | Feature | Status | Notes |
 |---|---|---|
@@ -46,6 +51,16 @@ Status reflects observed behavior on the original machine, not independent valid
 | Sleep/wake, external displays, HDMI, microphone, iServices | Not fully tested | Do not assume support |
 | Native iOS development | Partial | Xcode downloaded; CLI initially pointed to Command Line Tools; complete build workflow not verified |
 | Homebrew | Not working at time of testing | Installation issue unresolved; Homebrew is not inherently Apple Silicon-only |
+
+## Real-world daily use
+
+On my own laptop, the installation was usable for much of my everyday work despite the remaining hardware limitations. It was not just a successful installer boot: I used the macOS desktop, web browser, Terminal, Spotlight, VS Code and development tooling.
+
+The screenshots and approximately 53-second screen recording captured on December 3, 2026 show a live desktop session, Google Chrome, Terminal/Fastfetch, Spotlight searching for Visual Studio Code, and VS Code with a project open. The screenshots report more than seven hours of uptime, macOS Tahoe 26.7.3 (25G342), 16 GB RAM and a 144 Hz built-in display. About This Mac reports the AMD Radeon RX Renoir graphics with 512 MB; Fastfetch detects both GPUs, which is not proof of RTX 3060 acceleration.
+
+This is qualitative evidence from my one machine, not a controlled benchmark. Uptime is not battery runtime; the session was connected to AC power. The recording does not establish build performance, emulator or VM reliability, battery endurance, or temperature measurements.
+
+The reason for moving on was not that macOS was unusable. Most routine desktop and development activities worked in my experience, but ongoing fan noise, Bluetooth, brightness controls, and other hardware integration limitations made it less suitable for my preferred low-maintenance daily-driver experience.
 
 ## Architecture
 
@@ -127,7 +142,7 @@ See the final audit for all configured entries and versions, including AsusWmi, 
 
 ### Prepare and validate the EFI
 
-Once a sanitized EFI is published:
+The [sanitized public configuration](EFI/OC/config.plist) and [component inventory](EFI/inventory.json) are available. They are reference files, **not a complete bootable EFI**. Reconstruct and verify the required binaries before following the steps below.
 
 1. Obtain macOS installation/recovery media from Apple where permitted; this repository does not distribute macOS.
 2. Prepare a separate UEFI bootable USB and place the EFI directory at the root of its FAT32 EFI system partition.
