@@ -1,19 +1,19 @@
 # Hackintosh EFI — ASUS ROG Zephyrus G14 (2021)
 
-> **Project status:** Experimental, partially functional macOS Tahoe installation. EFI upload pending inspection and removal of machine-specific identifiers. This is a record of a real installation, not a claim of full compatibility.
+> **Project status:** Experimental, partially functional macOS Tahoe installation. The final EFI has been recovered and inspected; public documentation is available. Binary distribution remains pending licensing and provenance review. This is a record of a real installation, not a claim of full compatibility.
 
 ## Overview
 
 This repository documents the process of getting macOS Tahoe running on an AMD-based ASUS ROG Zephyrus G14 with an NVIDIA GeForce RTX 3060. The goal is to preserve a useful recovery reference and help other owners understand the limitations before attempting their own installation.
 
-The RTX 3060 is **not supported by macOS**. Graphics acceleration relies on the integrated AMD Radeon GPU instead. This distinction is critical: this project does not enable NVIDIA acceleration.
+The RTX 3060 has **no native macOS driver support**. The observed graphics fix used the AMD Radeon iGPU. The final EFI also includes experimental NullMoth/1401 settings, but successful NVIDIA acceleration was not demonstrated on this machine. See the [final EFI audit](docs/efi-audit.md) for details.
 
 ## Hardware and software
 
 | Component | Configuration |
 |---|---|
 | Laptop | ASUS ROG Zephyrus G14, 2021 (GA401QM) |
-| Processor | AMD Ryzen 5000 HS series; exact SKU to be verified |
+| Processor | AMD Ryzen 7 5800HS (CPU name recorded in final config.plist) |
 | Integrated GPU | AMD Radeon Vega, PCI device ID 0x1638 |
 | Dedicated GPU | NVIDIA GeForce RTX 3060, disabled for macOS use |
 | Wireless | MediaTek MT7921 |
@@ -31,7 +31,7 @@ Status reflects observed behavior on the original machine, not independent valid
 | macOS installation and boot | Working | Installed and booted successfully |
 | Internal SSD boot | Working | No longer dependent on installer USB |
 | AMD integrated graphics | Working in testing | Initially showed 7 MB VRAM; acceleration subsequently restored using NootedRed |
-| RTX 3060 acceleration | Unsupported | Disabled/unused under macOS |
+| RTX 3060 acceleration | Unverified | No native support; experimental NullMoth/1401 settings present, but successful acceleration not demonstrated |
 | Wi-Fi | Partial | Home and another private network worked; office network authentication failed |
 | Bluetooth | Not working | Controller appeared off or unavailable |
 | Trackpad | Working | Gestures reported working |
@@ -58,11 +58,11 @@ UEFI firmware
         -> input, audio and networking components
 ```
 
-OpenCore provides the boot environment and injects hardware configuration. ACPI overrides describe or adapt platform devices. Kexts extend macOS hardware support. None of these components can make the Ampere NVIDIA GPU natively supported.
+OpenCore provides the boot environment and injects hardware configuration. ACPI overrides describe or adapt platform devices. Kexts extend macOS hardware support. None of these components provides native Apple support for Ampere NVIDIA GPUs.
 
 ## Configuration inventory
 
-The following inventory comes from the troubleshooting record. Exact file names, enabled flags, hashes, dependency ordering, kernel patches and versions must be reconciled against the actual EFI before a release.
+The initial troubleshooting record is supplemented by the [verified final EFI audit](docs/efi-audit.md), which takes precedence over earlier configuration snapshots.
 
 ### ACPI
 
@@ -70,14 +70,14 @@ The following inventory comes from the troubleshooting record. Exact file names,
 |---|---|
 | SSDT-ALS0 | Ambient light sensor-related compatibility |
 | SSDT-EC | Embedded controller compatibility |
-| SSDT-HPET | High Precision Event Timer / interrupt compatibility |
+| SSDT-HPET | Present on disk, not referenced by final ACPI/Add |
 | SSDT-PLUG-ALT | Processor power-management-related device properties |
 | SSDT-USBX | USB power properties |
 | SSDT-USB-Reset | USB controller/device compatibility |
-| SSDT-ALIBFix | AMD platform-specific ACPI workaround |
+| SSDT-ALIBFix | Present on disk, not referenced by final ACPI/Add |
 | SSDT-RMNE | Network/device naming compatibility; exact implementation pending inspection |
 | Disable_GPU_GPP0 | Recorded as disabled in the ACPI configuration |
-| Disable_Network_GPP4 | Recorded as enabled; inspect AML and actual PCI path before reuse |
+| Disable_Network_GPP4 | Disabled in the final configuration |
 
 Names alone do not prove what an AML table does. In particular, the disabled GPU SSDT does not prove how the NVIDIA GPU was ultimately disabled. Verify the actual configuration and ACPI paths before modifying any entry.
 
@@ -86,15 +86,15 @@ Names alone do not prove what an AML table does. In particular, the disabled GPU
 | Component | Purpose | Recorded version / state |
 |---|---|---|
 | Lilu | Patch framework used by dependent kexts | 1.7.3 |
-| NootedRed | AMD Vega iGPU graphics support | Enabled during graphics fix; version pending |
+| NootedRed | AMD Vega iGPU graphics support | 0.9.0, enabled |
 | AppleALC | AppleHDA audio compatibility | Layout ID 33 recorded |
 | VoodooI2C / VoodooI2CHID / VoodooInput | I2C input devices and gestures | Versions pending |
 | AirportMtkWlan | Experimental MediaTek Wi-Fi support | Home Wi-Fi working; enterprise/office issue unresolved |
-| BlueToolFixup | Bluetooth compatibility patch | 2.7.3, did not resolve Bluetooth |
-| SimpleMtkBtFw | Experimental MediaTek Bluetooth firmware loading | 1.0.0, did not resolve Bluetooth |
+| BlueToolFixup | Bluetooth compatibility patch | 2.7.3, present but not referenced in final Kernel/Add |
+| SimpleMtkBtFw | Experimental MediaTek Bluetooth firmware loading | 1.0.0, present but not referenced in final Kernel/Add |
 | AirportMtkBt | Alternative investigated | v2 located; successful installation not confirmed |
 
-Other boot-critical extensions, drivers and AMD kernel patches will be enumerated after the EFI is inspected. Do not interpret this table as a complete dependency list.
+See the final audit for all configured entries and versions, including AsusWmi, AMD CPU telemetry, the USB map, and experimental NullMoth tooling.
 
 ### Device properties and platform identity
 
@@ -106,14 +106,14 @@ Other boot-critical extensions, drivers and AMD kernel patches will be enumerate
 ## Troubleshooting chronology
 
 1. **Boot and installation:** OpenCore was used to install and start macOS. The EFI was subsequently moved to the internal boot partition so the laptop could start without the USB installer.
-2. **Graphics:** Initially, macOS reported only 7 MB of video memory, indicating lack of acceleration. NootedRed was enabled and graphics were subsequently reported working. NVIDIA remained unsupported.
+2. **Graphics:** Initially, macOS reported only 7 MB of video memory, indicating lack of acceleration. NootedRed was enabled and graphics were subsequently reported working. Native NVIDIA support remained unavailable; experimental third-party settings do not establish successful acceleration.
 3. **Wi-Fi:** AirportMtkWlan was added for the MT7921. Home Wi-Fi and another private network worked. Office Wi-Fi repeatedly rejected authentication; logs included IOCTL e0822403. The underlying cause was not established.
 4. **Bluetooth:** BlueToolFixup and SimpleMtkBtFw were investigated. The controller remained Off/NULL. AirportMtkBt v2 was identified as another avenue but not validated.
 5. **Input:** Trackpad gestures and volume keys worked. Display brightness controls and keyboard backlight remained unresolved.
 6. **Periodic stutter:** A recurring lag roughly every five seconds was traced in testing to a connected USB phone. Disconnecting the phone stopped the observed lag; root cause was not established.
 7. **Power and thermals:** Battery statistics were visible, but sustained low-speed fan operation remained an issue. CPU, GPU power states and thermal management were not fully optimized.
 8. **Development environment:** Node.js and npm were available. Xcode was downloaded after xcodebuild reported that the active developer directory pointed to Command Line Tools. Homebrew setup and Zoom camera access remained unresolved.
-9. **Checkpoints:** Backups named EFI-WiFi-Working and EFI-WiFi-Graphics-Working were retained. The final active EFI and these checkpoints should be compared before publication.
+9. **Checkpoints:** Backups named EFI-WiFi-Working and EFI-WiFi-Graphics-Working were retained. The final active EFI was recovered from the actual mount point `/Volumes/NO NAME 1`; the earlier incomplete backup came from a stale directory. The recovered archive was verified for integrity.
 
 ## Installation and recovery guide
 
@@ -153,12 +153,13 @@ Redact serial numbers, UUIDs, network addresses, personal paths and credentials 
 
 **Benefits:** macOS desktop and typography, native Unix-style tooling, functioning integrated graphics, working trackpad gestures, and the ability to boot without external media.
 
-**Trade-offs:** no RTX acceleration or CUDA, incomplete wireless and Bluetooth compatibility, unresolved brightness and thermal behavior, possible USB and sleep issues, and more maintenance than an officially supported Mac. macOS updates can break experimental drivers. Xcode and mobile-development workflows require separate validation.
+**Trade-offs:** no verified RTX acceleration or CUDA, incomplete wireless and Bluetooth compatibility, unresolved brightness and thermal behavior, possible USB and sleep issues, and more maintenance than an officially supported Mac. macOS updates can break experimental drivers. Xcode and mobile-development workflows require separate validation.
 
 ## Roadmap and maintenance status
 
-- [ ] Inspect and publish sanitized EFI with exact component versions and checksums.
-- [ ] Verify AMD kernel patches, ACPI contents and OpenCore version.
+- [x] Inspect final EFI and document verified component versions.
+- [ ] Publish reviewed, redistributable boot binaries and validate a clean build.
+- [ ] Verify individual AMD kernel patch provenance, AML contents and OpenCore version (27 kernel patch entries, 24 enabled).
 - [ ] Resolve Bluetooth and office Wi-Fi.
 - [ ] Investigate brightness controls, keyboard backlight and power management.
 - [ ] Test sleep, wake, external displays, all audio endpoints and USB ports.
@@ -169,7 +170,7 @@ Development is paused while evaluating Linux as a daily driver. This repository 
 
 ## Security and recovery
 
-The public EFI will be sanitized before publication. Keep the original, unmodified machine-specific EFI in a separate private offline backup. Never commit serial numbers, MLB, SystemUUID, ROM, credentials, private keys, personal logs, or NVRAM dumps. Public Git history is persistent even after deleting a file.
+The raw 29 MB recovery archive contains private configuration snapshots and Microsoft boot files and must not be published. The final configuration also relaxes macOS security protections for experimental drivers; it is an archival reference, not a recommended secure daily-driver setup. The public version must exclude private identifiers, old snapshots, Windows boot files and unverified redistributions. Keep the original, unmodified machine-specific EFI in a separate private offline backup. Never commit serial numbers, MLB, SystemUUID, ROM, credentials, private keys, personal logs, or NVRAM dumps. Public Git history is persistent even after deleting a file.
 
 ## Credits and licensing
 
@@ -187,3 +188,7 @@ Third-party components retain their own licenses; redistribution permissions and
 
 Issues and corrections are welcome. Include laptop model, CPU, macOS build, OpenCore version, relevant kext versions, reproduction steps and sanitized logs. Clearly distinguish tested results from hypotheses. Never attach an unsanitized config.plist.
 
+
+## Final EFI verification (December 2026)
+
+The original ZIP passed integrity checks; it contains 511 entries, including the active OpenCore configuration, BOOT loader, 12 AML files, kexts, UEFI drivers and Windows boot files. The [detailed audit](docs/efi-audit.md) records what is actually enabled, what is merely present, and the remaining limitations. An archive integrity check is not a boot test. The original ZIP remains a private recovery artifact and is not in this public repository.
