@@ -2,7 +2,7 @@
 
 > **Testing scope: one physical laptop only.** Everything described here was tested exclusively on my personal ASUS ROG Zephyrus G14 (2021, GA401QM). No other laptop, even another GA401QM, has been tested. This is a personal proof of concept, not a universal EFI or compatibility guarantee.
 >
-> **Project status:** Experimental, partially functional macOS Tahoe installation. The final EFI has been recovered and inspected; public documentation is available. Binary distribution remains pending licensing and provenance review. This is a record of a real installation, not a claim of full compatibility.
+> **Project status: Experimental, tested on one physical laptop only.** All results in this repository come exclusively from my own ASUS ROG Zephyrus G14 (2021 GA401QM). No other user's computer, hardware variant, or independent installation has been tested. The public EFI is a configuration reference, not a ready-to-boot distribution.
 
 ## Overview
 
@@ -207,3 +207,11 @@ Issues and corrections are welcome. Include laptop model, CPU, macOS build, Open
 ## Final EFI verification (December 2026)
 
 The original ZIP passed integrity checks; it contains 511 entries, including the active OpenCore configuration, BOOT loader, 12 AML files, kexts, UEFI drivers and Windows boot files. The [detailed audit](docs/efi-audit.md) records what is actually enabled, what is merely present, and the remaining limitations. An archive integrity check is not a boot test. The original ZIP remains a private recovery artifact and is not in this public repository.
+
+## Real-world daily use — single-machine demonstration
+
+Despite the unresolved hardware issues, macOS was largely usable for my ordinary day-to-day workflow on this laptop. I used the desktop, Terminal, web browsing and development applications during the experiment. This is a subjective first-person report, not a stability or performance benchmark.
+
+The December 3, 2026 screenshots show macOS Tahoe 26.7.3 (build 25G342), Ryzen 7 5800HS, 16 GB DDR4-3200, a 1920×1080 144 Hz built-in display, and the macOS desktop with Spotlight finding Visual Studio Code. About This Mac identifies AMD Radeon RX Renoir graphics with 512 MB; fastfetch also enumerates the RTX 3060, but enumeration is not proof of accelerated rendering on that GPU. The screenshots show over seven hours of uptime, not seven hours of battery life. Bluetooth, fan behavior and other limitations remain as documented above.
+
+**Scope:** tested on exactly one physical PC — my own. No reproducibility, compatibility, stability or battery-life guarantees are made for any other machine. Screenshots and recordings are demonstrations of this particular installation, not evidence of universal compatibility.
