@@ -1,0 +1,13 @@
+# Never commit original recovery archives or historical configurations.
+Hackintosh-Final.zip
+Hackintosh-Backup.zip
+Hackintosh-Final/
+Hackintosh-Backup/
+**/Microsoft/
+**/config.plist.before-*
+**/config.plist.nullmoth-*
+**/config.before-*.plist
+**/._*
+**/.DS_Store
+**/opencore-*.txt
+**/nvram.plist
