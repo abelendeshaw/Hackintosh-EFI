@@ -215,3 +215,19 @@ Despite the unresolved hardware issues, macOS was largely usable for my ordinary
 The December 3, 2026 screenshots show macOS Tahoe 26.7.3 (build 25G342), Ryzen 7 5800HS, 16 GB DDR4-3200, a 1920×1080 144 Hz built-in display, and the macOS desktop with Spotlight finding Visual Studio Code. About This Mac identifies AMD Radeon RX Renoir graphics with 512 MB; fastfetch also enumerates the RTX 3060, but enumeration is not proof of accelerated rendering on that GPU. The screenshots show over seven hours of uptime, not seven hours of battery life. Bluetooth, fan behavior and other limitations remain as documented above.
 
 **Scope:** tested on exactly one physical PC — my own. No reproducibility, compatibility, stability or battery-life guarantees are made for any other machine. Screenshots and recordings are demonstrations of this particular installation, not evidence of universal compatibility.
+
+### Screenshots and recorded demonstration
+
+These are real screenshots and a cropped excerpt from my own December 3, 2026 installation. Personal account details, machine identifiers, local network information, browser history and private workspace content have been removed or excluded from the public media. The clip is an edited demonstration, not a continuous performance or stability test.
+
+**System overview — macOS Tahoe running on the G14**
+
+![Fastfetch and About This Mac on the ASUS G14](media/g14-macos-system.webp)
+
+**Everyday desktop — Spotlight and Visual Studio Code**
+
+![Spotlight showing Visual Studio Code on macOS](media/g14-spotlight-vscode.webp)
+
+**Screen recording:** [Watch the redacted daily-use demonstration (MP4)](media/g14-daily-use-redacted.mp4?raw=true). It includes excerpts of the desktop, Chrome, Terminal and Visual Studio Code. The original recording remains private.
+
+All media originates from the same single physical laptop. No other device or installation has been tested.
