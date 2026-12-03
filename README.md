@@ -218,11 +218,15 @@ The December 3, 2026 screenshots show macOS Tahoe 26.7.3 (build 25G342), Ryzen 7
 
 ### Screenshots
 
-These are real screenshots from my own December 3, 2026 installation. Personal account details, machine identifiers and local network information have been redacted. They illustrate everyday usability, not a continuous performance or stability test.
+These are real screenshots from my own December 3, 2026 installation. Personal account details, machine identifiers and local network information have been redacted where visible. They illustrate everyday usability, not a continuous performance or stability test.
 
 **System overview — macOS Tahoe running on the G14**
 
 ![Fastfetch and About This Mac on the ASUS G14](media/g14-macos-system.webp)
+
+**Application launcher — installed everyday and development applications**
+
+![macOS Tahoe application launcher on the ASUS ROG Zephyrus G14](media/g14-application-launcher.webp)
 
 **Everyday desktop — Spotlight and Visual Studio Code**
 
